@@ -81,7 +81,21 @@ If you have more than one Claude subscription, Claude Code chats can start on wh
    back to your normal login). Chats that are open keep running as they are, and a reopened chat comes back on the
    subscription it started on. If anything goes wrong, a chat starts on your normal login.
 
-`sub` lists them all, and `sub check` checks each one without using it. Switching a running chat comes in 1.11.
+`sub` lists them all, and `sub check` checks each one without using it.
+
+**Switch a chat that is already running (1.11).**
+
+- **One chat:** type `sub <name>` inside it. A busy chat finishes first. Monet waits until its reply, command,
+  background task or agent is done, never cutting one off. Then it ends the chat's process, and your next message
+  resumes the same conversation on the new subscription.
+- **A Terminal chat** can't change account while it runs: `sub` gives you the two steps (`/exit`, then
+  `claude --resume <id>`).
+- **Every chat:** `sub all <name>`. Chats closed or stopped in the last 2 days move at their next message, and new
+  chats start there too.
+- **In the panel**, each account's card lists the chats running on it, with **Move to…**, and **Switch Chats to “…”**
+  moves them all.
+- `sub who` shows which chat runs on which subscription. Monet makes the switch, so it has to be running; if it isn't,
+  the switch waits until you open it.
 
 ## Updates
 
@@ -132,6 +146,10 @@ only Monet's lines go.
 - Monet's launcher lives in `~/Library/Application Support/Monet/bin/`, and Monet refreshes it at each launch.
 - Each subscription's token is a login-Keychain item that trusts Monet and macOS's `security` tool, so chats start
   without a prompt. Any program running as you can read it the same way.
+- **Switching a chat (1.11)** reads Claude Code's list of open chats on this Mac, and macOS's own process records. For
+  a chat you asked to switch, it also reads the end of the conversation's file, to tell whether the reply has
+  finished. It never reads a chat's environment, where its token is. Once that chat has finished, Monet sends its
+  process one interrupt, as Ctrl-C would. Nothing else.
 
 **What Monet never touches.** Monet never reads or changes Claude Code's own sign-in, so it can't sign you out of
 Claude Code. It never sees your password.
