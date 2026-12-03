@@ -63,6 +63,26 @@ adds nothing.
 **To remove an account:** Settings › Accounts, select it, then **− Remove**. This deletes its sign-in and its
 history on this Mac. Your Claude account itself is not changed.
 
+## Use your Claude subscriptions with Claude Code (1.10)
+
+If you have more than one Claude subscription, Claude Code chats can start on whichever one you choose.
+
+1. **Add a subscription.** In **Settings › Accounts**, open an account's **sub slot** menu and choose **Add
+   Subscription…**. Name it, then click **Open Terminal**. Terminal runs `claude setup-token`; approve in your
+   browser, signed in as that account. The window says when Monet has added it, then closes by itself (the first
+   time, macOS may ask whether Terminal may close it).
+   - The token goes into your login Keychain in that window, through macOS's own `security` tool. It never passes
+     through Monet, and the window shows "(token received)" instead of it.
+   - **Remove “name”…** in the same menu deletes it.
+2. **Turn it on.** The first time Monet 1.10 opens on a Mac with Claude Code, it offers **Use subscriptions with
+   Claude Code**. The same switch is in Settings › Accounts. Before anything changes, it shows the exact lines it
+   adds (see Privacy).
+3. **Choose.** New chats start on the subscription you pick with `sub new <name>` in Terminal (`sub default` goes
+   back to your normal login). Chats that are open keep running as they are, and a reopened chat comes back on the
+   subscription it started on. If anything goes wrong, a chat starts on your normal login.
+
+`sub` lists them all, and `sub check` checks each one without using it. Switching a running chat comes in 1.11.
+
 ## Updates
 
 Monet checks this repository for a new version once a day. Every update is signed, and Monet checks the signature
@@ -96,6 +116,22 @@ usage history are in `~/Library/Application Support/Monet/`. Nothing leaves your
 never read into Monet. Cost per account is optional: **Settings › Data › Cost tracking › Set Up…** shows the five
 lines it would add to Claude Code's settings before it changes anything. After that, Claude Code reports each session's cost to
 Monet on your own Mac (`127.0.0.1`), and **Turn Off…** removes the lines again.
+
+**Claude subscriptions (1.10).** Monet changes your files only when you choose **Turn On**, after showing you the exact
+lines, and it keeps a copy of each file first:
+
+- VS Code's settings: `claudeCode.claudeProcessWrapper`, and `claudeCode.initialPermissionMode` when Claude Code's
+  settings name a starting mode (VS Code would otherwise start new chats in Manual);
+- `~/.claude/settings.json`: `CLAUDE_CODE_PROCESS_WRAPPER`, and a start hook that remembers each chat's subscription;
+- your Terminal's start-up file (`~/.zshrc`, or bash's): one marked block that puts Monet's `claude` and `sub` first
+  on your `PATH`.
+
+**Turn Off** in Settings › Accounts puts each file back: byte for byte if you haven't edited it since, otherwise
+only Monet's lines go.
+
+- Monet's launcher lives in `~/Library/Application Support/Monet/bin/`, and Monet refreshes it at each launch.
+- Each subscription's token is a login-Keychain item that trusts Monet and macOS's `security` tool, so chats start
+  without a prompt. Any program running as you can read it the same way.
 
 **What Monet never touches.** Monet never reads or changes Claude Code's own sign-in, so it can't sign you out of
 Claude Code. It never sees your password.
