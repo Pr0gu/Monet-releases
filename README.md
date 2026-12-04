@@ -97,6 +97,22 @@ If you have more than one Claude subscription, Claude Code chats can start on wh
 - `sub who` shows which chat runs on which subscription. Monet makes the switch, so it has to be running; if it isn't,
   the switch waits until you open it.
 
+**Switch automatically when an account runs out (1.12).** Turn on **Switch chats automatically at a limit** in
+Settings › Accounts (or type `sub auto on`). When a chat stops on a limit, or Monet's numbers say its account is out,
+that account's chats and new chats move to the account with the most room: a VS Code chat once it has finished, a
+Terminal chat at its next start. An account needs at least 10 % left to take chats, and chats don't go back to one
+they left for 30 minutes. One notification says where they went; `sub auto` and `sub log` list each decision.
+
+**Move over from `sub`, and back (1.12).** If `~/.claude/sub` runs your chats today:
+
+1. Turn on **Use subscriptions with Claude Code** (the window 1.12 shows at its first launch, Settings › Accounts, or
+   **Switch Chats to “…”** in an account's right-click menu). It shows what comes across and each file's exact change,
+   with the line of `sub`'s it replaces.
+2. Press **Turn On**. One Terminal window copies each token from `sub`'s Keychain item to Monet's; Monet never sees
+   them. Then the pins, the new-chat slot, the automatic switch and the limits in force come across, and the files move
+   over to Monet's launcher. A VS Code chat stopped at a limit moves when you press **Switch Chats to “…”**.
+3. **Turn Off** puts every file back, and `sub` runs your chats again. Nothing of `sub`'s is ever changed.
+
 ## Updates
 
 Monet checks this repository for a new version once a day. Every update is signed, and Monet checks the signature
