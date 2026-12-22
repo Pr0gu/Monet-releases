@@ -113,11 +113,45 @@ they left for 30 minutes. One notification says where they went; `sub auto` and 
    over to Monet's launcher. A VS Code chat stopped at a limit moves when you press **Switch Chats to “…”**.
 3. **Turn Off** puts every file back, and `sub` runs your chats again. Nothing of `sub`'s is ever changed.
 
+**Share them with your other Macs (1.13).** Add each subscription once, on the Mac that reads your accounts, and
+share them with a Mac you paired in Settings › Devices.
+
+1. **On the first Mac:** Settings › Devices, the other Mac's row, **Share subscriptions**. Monet asks first and says
+   what goes where. The switch is off for every device until you turn it on, and a phone never has it.
+2. **On the other Mac:** a window says "… shares 2 subscriptions with this Mac". Press **Use Them**. Settings ›
+   Accounts then lists each on its account, marked "From …", and offers **Use subscriptions with Claude Code** as on
+   any Mac.
+3. **They follow.** One you add, renew or remove on the first Mac changes on the other at its next contact, about
+   once a minute while both are awake.
+
+To stop: **Stop Using Shared Subscriptions** on the other Mac, the switch off on the first, or **Remove Device**.
+Each takes them out of that Mac's Keychain. A subscription you add on the other Mac itself stays that Mac's own.
+
+On a Mac that shows another Mac's accounts, **Switch chats automatically at a limit** goes by that Mac's numbers
+while they are fresh (heard from in the last 15 minutes). When that Mac is asleep, only a chat that stops on its own
+limit moves.
+
+**More editors, and fish (1.13).** Turn On covers each editor on the Mac that runs the Claude Code extension (VS
+Code, VS Code Insiders, Cursor, Windsurf, Devin Desktop, VSCodium, Kiro, Antigravity IDE), each shown as its own
+change, and fish as well as zsh and bash. An editor that isn't on the Mac is never written to.
+
+**Already on? (1.13)** Monet never adds to your files by itself. When there is more it could change (another editor
+opened, Claude Code installed, a starting mode chosen), Settings › Accounts says **1 change waiting**, shows the
+exact lines, and writes them only on **Make Changes**.
+
+**`sub` says whether it worked (1.13).** A command that moves a chat or new chats ends with `sub: ok — …` or
+`sub: FAILED — …`. **Copy Instructions for Claude** in Settings › Accounts copies a short block for your
+`CLAUDE.md`, so chats on that Mac know how to run it.
+
 ## Updates
 
-Monet checks this repository for a new version once a day. Every update is signed, and Monet checks the signature
-before it installs anything. To check now, choose **Check for Updates…** in the panel's **More** menu. To stop the
-daily check, turn off **Settings › About › Check for updates automatically**.
+Monet checks this repository for a new version every hour and downloads one quietly. The update item in the panel's
+footer and in the menu-bar icon's right-click menu then reads **Restart to Update**; until you choose it, the update
+installs the next time Monet quits. To check now, choose **Check for Updates…** in either place, or in Settings ›
+About. To stop the hourly check, turn off **Settings › About › Update automatically**.
+
+Every update is signed, and Monet checks the signature before it installs anything. Since 1.13 it also takes only an
+update feed that names Monet itself, so a signed feed made for another build is refused.
 
 ## Privacy
 
@@ -150,14 +184,16 @@ Monet on your own Mac (`127.0.0.1`), and **Turn Off…** removes the lines again
 **Claude subscriptions (1.10).** Monet changes your files only when you choose **Turn On**, after showing you the exact
 lines, and it keeps a copy of each file first:
 
-- VS Code's settings: `claudeCode.claudeProcessWrapper`, and `claudeCode.initialPermissionMode` when Claude Code's
-  settings name a starting mode (VS Code would otherwise start new chats in Manual);
+- your editor's settings: `claudeCode.claudeProcessWrapper`, and `claudeCode.initialPermissionMode` when Claude
+  Code's settings name a starting mode (the editor would otherwise start new chats in Manual). Since 1.13 that is
+  each editor on the Mac that runs the Claude Code extension, each shown as its own change;
 - `~/.claude/settings.json`: `CLAUDE_CODE_PROCESS_WRAPPER`, and a start hook that remembers each chat's subscription;
 - your Terminal's start-up file (`~/.zshrc`, or bash's): one marked block that puts Monet's `claude` and `sub` first
-  on your `PATH`.
+  on your `PATH`. For fish (1.13), a file of Monet's own instead, `conf.d/monet.fish`.
 
 **Turn Off** in Settings › Accounts puts each file back: byte for byte if you haven't edited it since, otherwise
-only Monet's lines go.
+only Monet's lines go. While it is on, Monet never adds to those files by itself: more changes wait for **Make
+Changes** (1.13).
 
 - Monet's launcher lives in `~/Library/Application Support/Monet/bin/`, and Monet refreshes it at each launch. For
   each chat it starts it sets the subscription's token, the switch that hides the token from the chat's tools, a tag
@@ -165,6 +201,10 @@ only Monet's lines go.
   chat you moved to another subscription to ask whether to continue. If you set that variable yourself, yours is kept.
 - Each subscription's token is a login-Keychain item that trusts Monet and macOS's `security` tool, so chats start
   without a prompt. Any program running as you can read it the same way.
+- **Shared subscriptions (1.13)** go only to a computer you turned **Share subscriptions** on for, over the paired
+  link between your own Macs on Tailscale, sealed with that device's own key: never to a phone, never through
+  iCloud, never into a log. The other Mac keeps them in its login Keychain like its own, and **Stop Using Shared
+  Subscriptions** there, the switch off, or **Remove Device** takes them out again.
 - **Switching a chat (1.11)** reads Claude Code's list of open chats on this Mac, and macOS's own process records. For
   a chat you asked to switch, it also reads the end of the conversation's file, to tell whether the reply has
   finished. It never reads a chat's environment, where its token is. Once that chat has finished, Monet sends its
