@@ -3,7 +3,7 @@
 Monet is a macOS menu bar app that shows the usage limits of every Claude account you use, all at once.
 
 This repository holds **only Monet's releases**: the notarized disk image of each version, and the signed update
-feed (`appcast.xml`) that Monet checks once a day. Monet's source code is private.
+feed (`appcast.xml`) that Monet checks every hour. Monet's source code is private.
 
 You need a Mac with macOS 15.4 (Sequoia) or later, and one or more Claude accounts on a paid plan (Pro, Max or Team).
 
@@ -159,7 +159,10 @@ lines, and it keeps a copy of each file first:
 **Turn Off** in Settings › Accounts puts each file back: byte for byte if you haven't edited it since, otherwise
 only Monet's lines go.
 
-- Monet's launcher lives in `~/Library/Application Support/Monet/bin/`, and Monet refreshes it at each launch.
+- Monet's launcher lives in `~/Library/Application Support/Monet/bin/`, and Monet refreshes it at each launch. For
+  each chat it starts it sets the subscription's token, the switch that hides the token from the chat's tools, a tag
+  for cost per subscription, and (since 1.12.1) `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, so Claude Code doesn't stop a
+  chat you moved to another subscription to ask whether to continue. If you set that variable yourself, yours is kept.
 - Each subscription's token is a login-Keychain item that trusts Monet and macOS's `security` tool, so chats start
   without a prompt. Any program running as you can read it the same way.
 - **Switching a chat (1.11)** reads Claude Code's list of open chats on this Mac, and macOS's own process records. For
