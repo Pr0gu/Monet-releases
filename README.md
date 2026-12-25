@@ -1,11 +1,14 @@
 # Monet
 
-Monet is a macOS menu bar app that shows the usage limits of every Claude account you use, all at once.
+Monet shows the usage limits of every Claude account you use, all at once: in the menu bar of a Mac, and beside the
+clock of a Windows PC.
 
-This repository holds **only Monet's releases**: the notarized disk image of each version, and the signed update
-feed (`appcast.xml`) that Monet checks every hour. Monet's source code is private.
+This repository holds **only Monet's releases**: for the Mac, the notarized disk image of each version and the signed
+update feed (`appcast.xml`) that Monet checks every hour; for Windows, the installers and their updates. Monet's
+source code is private.
 
 You need a Mac with macOS 15.4 (Sequoia) or later, and one or more Claude accounts on a paid plan (Pro, Max or Team).
+For a PC, read [Monet for Windows](#monet-for-windows); everything else on this page is about the Mac.
 
 ## Install
 
@@ -30,6 +33,55 @@ If the menu bar is full, macOS may hide Monet behind the camera notch, and Monet
 icon to the right, or remove an icon you don't use.
 
 To have Monet open when you log in, turn on **Settings › Menu Bar › Open at login**.
+
+## Monet for Windows
+
+Monet for Windows (0.9) shows the accounts of the Monet on your Mac: the same panel, beside the clock of your PC, with
+the same alerts as Windows notifications. It doesn't sign in to anything itself yet, so you need the Mac too. Signing
+in on the PC comes with 1.0, as an update.
+
+**You need** Windows 11 (22H2 or later) on the PC, Monet 1.13.2 or later on the Mac, and
+[Tailscale](https://tailscale.com/download) on both, signed in to the same Tailscale account. That is how the PC
+reaches your Mac; Monet opens nothing to the internet.
+
+**Install it**
+
+1. On the PC, open [the Windows release](https://github.com/Pr0gu/Monet-releases/releases/tag/win) and download the
+   installer:
+   - **`Pr0gu.Monet-win-x64-Setup.exe`** for most PCs;
+   - **`Pr0gu.Monet-win-arm64-Setup.exe`** for a PC with an ARM processor. Windows says which yours is in Settings ›
+     System › About, at **System type**.
+2. Run it. It installs for you alone and doesn't ask for an administrator.
+   - The installer isn't signed yet, so Windows doesn't know the publisher. If it says **Windows protected your PC**,
+     choose **More info**, then **Run anyway**. If your browser holds the file back, choose to keep it.
+   - If it says that **Smart App Control** blocked it, there is no such button: while that is on, Windows runs no
+     unsigned app at all. You can wait for a signed Monet, or turn Smart App Control off in Windows Security › App &
+     browser control.
+
+**Show your Mac's accounts**
+
+1. On the Mac, open **Settings › Devices** and turn on **Share with your devices**. Type a name for the PC and press
+   **Add Device**. Monet shows an address and a code, once.
+2. On the PC, Monet opens **Settings › Devices** by itself. Type the address and the code, and press **Show its
+   accounts**.
+
+Your accounts are then in the panel: click Monet's icon beside the clock. Windows puts a new icon behind the arrow
+there; to keep it in sight, turn Monet on in Windows' Settings › Personalization › Taskbar › Other system tray icons.
+
+The PC shows; the Mac decides. It asks your Mac about once a minute while the Mac is awake, and says so when it can't
+reach it. Names, order and alert levels are changed on the Mac. What the tray icon shows, quiet hours, and lines you
+hide on a card are the PC's own.
+
+**Updates.** Monet looks for a new version every hour and downloads it quietly; the panel then reads **Restart to
+update**. To stop that, turn off **Settings › About › Update automatically**.
+
+**To remove it:** Windows' Settings › Apps › Installed apps › Monet › **Uninstall**. That takes its settings and the
+code of your Mac with it. On the Mac, remove the PC in **Settings › Devices**.
+
+**Privacy on the PC.** Monet contacts your Mac, over Tailscale, and github.com (this repository) for updates. Nothing
+else, and no analytics. What your Mac sends is what its panel shows: names, plans, usage, reset times and the settings
+the PC follows. Never a sign-in, a token or an email address. The code it was paired with is kept in Windows'
+Credential Manager, and its settings in `%LOCALAPPDATA%\Monet`.
 
 ## Add your accounts
 
@@ -215,7 +267,8 @@ Claude Code. It never sees your password.
 
 ## Releases
 
-- `v<version>`: Monet. The newest one is marked **Latest**, and its `appcast.xml` is Monet's update feed.
+- `v<version>`: Monet for the Mac. The newest one is marked **Latest**, and its `appcast.xml` is Monet's update feed.
+- `win`: Monet for Windows. Always the newest: the two installers, and the updates an installed Monet reads.
 - `dev`: a pre-release test channel that only Monet Dev reads. Monet Dev is the developer's own test build, so
   this channel is not for installing.
 
