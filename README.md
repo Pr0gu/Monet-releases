@@ -36,11 +36,11 @@ To have Monet open when you log in, turn on **Settings › Menu Bar › Open at 
 
 ## Monet for Windows
 
-Monet for Windows (0.9) shows the accounts of the Monet on your Mac: the same panel, beside the clock of your PC, with
-the same alerts as Windows notifications. It doesn't sign in to anything itself yet, so you need the Mac too. Signing
-in on the PC comes with 1.0, as an update.
+Monet for Windows (0.10) is the same panel, beside the clock of your PC, with the same alerts as Windows notifications.
+It signs in to your Claude accounts itself, or it shows the accounts of the Monet on your Mac. History, cost and `sub` come
+with 1.0, as an update.
 
-**You need** Windows 11 (22H2 or later) on the PC, Monet 1.13.2 or later on the Mac, and
+**You need** Windows 11 (22H2 or later). To show a Mac's accounts you also need Monet 1.13.2 or later on that Mac, and
 [Tailscale](https://tailscale.com/download) on both, signed in to the same Tailscale account. That is how the PC
 reaches your Mac; Monet opens nothing to the internet.
 
@@ -58,30 +58,48 @@ reaches your Mac; Monet opens nothing to the internet.
      unsigned app at all. You can wait for a signed Monet, or turn Smart App Control off in Windows Security › App &
      browser control.
 
-**Show your Mac's accounts**
+**Sign in on the PC**
+
+1. Monet opens **Settings › Accounts** by itself. Press **Add account**.
+2. Anthropic's **Log in** page opens in your default browser. Log in with the account you want to add, then click
+   **Authorize**. You type your password there, never in Monet.
+3. Monet says the account is connected, and you can give it a name. Press **Add another** for the next one, or **Done**.
+
+Your browser signs Monet in to the Claude account it is signed in to. For a different one, sign out of claude.ai in your
+browser first. A sign-in lasts about four weeks. Monet reminds you three days before one ends, and **Sign in again** is in
+the account's menu at any time.
+
+**Or show your Mac's accounts**
 
 1. On the Mac, open **Settings › Devices** and turn on **Share with your devices**. Type a name for the PC and press
    **Add Device**. Monet shows an address and a code, once.
-2. On the PC, Monet opens **Settings › Devices** by itself. Type the address and the code, and press **Show its
-   accounts**.
+2. On the PC, open **Settings › Devices**, type the address and the code, and press **Show its accounts**.
 
-Your accounts are then in the panel: click Monet's icon beside the clock. Windows puts a new icon behind the arrow
+The PC then shows, and the Mac decides. It asks your Mac about once a minute while the Mac is awake, and says so when it
+can't reach it. Names, order and alert levels are changed on the Mac. What the tray icon shows, quiet hours, and lines you
+hide on a card are the PC's own. Accounts you signed in to on the PC itself rest meanwhile, and are back when you press
+**Stop showing them**.
+
+Either way your accounts are in the panel: click Monet's icon beside the clock. Windows puts a new icon behind the arrow
 there; to keep it in sight, turn Monet on in Windows' Settings › Personalization › Taskbar › Other system tray icons.
 
-The PC shows; the Mac decides. It asks your Mac about once a minute while the Mac is awake, and says so when it can't
-reach it. Names, order and alert levels are changed on the Mac. What the tray icon shows, quiet hours, and lines you
-hide on a card are the PC's own.
-
 **Updates.** Monet looks for a new version every hour and downloads it quietly; the panel then reads **Restart to
-update**. To stop that, turn off **Settings › About › Update automatically**.
+update**. It takes only a version signed with Monet's own key. To stop that, turn off **Settings › About › Update
+automatically**.
 
-**To remove it:** Windows' Settings › Apps › Installed apps › Monet › **Uninstall**. That takes its settings and the
-code of your Mac with it. On the Mac, remove the PC in **Settings › Devices**.
+**To remove it:** Windows' Settings › Apps › Installed apps › Monet › **Uninstall**. That takes its settings, its
+sign-ins and the code of your Mac with it. If it showed a Mac's accounts, remove the PC there too, in **Settings ›
+Devices**.
 
-**Privacy on the PC.** Monet contacts your Mac, over Tailscale, and github.com (this repository) for updates. Nothing
-else, and no analytics. What your Mac sends is what its panel shows: names, plans, usage, reset times and the settings
-the PC follows. Never a sign-in, a token or an email address. The code it was paired with is kept in Windows'
-Credential Manager, and its settings in `%LOCALAPPDATA%\Monet`.
+**Privacy on the PC.** For accounts you signed in to on the PC, Monet contacts Anthropic: platform.claude.com for the
+sign-in, api.anthropic.com for usage and your plan, and status.claude.com for Claude's status. It contacts github.com
+(this repository) for updates, and your Mac, over Tailscale, if it shows its accounts. Nothing else, and no analytics.
+
+- **A sign-in stays on that PC,** in Windows' Credential Manager. It lets Monet read who the account is and how much it has
+  used. It can't run Claude. Monet never reads Claude Code's own sign-in.
+- **What your Mac sends** is what its panel shows: names, plans, usage, reset times and the settings the PC follows. Never a
+  sign-in, a token or an email address. The code it was paired with is in Credential Manager too.
+- Monet's settings, your accounts' names and emails, and their last numbers are in `%LOCALAPPDATA%\Monet`.
 
 ## Add your accounts
 
