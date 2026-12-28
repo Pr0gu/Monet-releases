@@ -266,9 +266,11 @@ only Monet's lines go. While it is on, Monet never adds to those files by itself
 Changes** (1.13).
 
 - Monet's launcher lives in `~/Library/Application Support/Monet/bin/`, and Monet refreshes it at each launch. For
-  each chat it starts it sets the subscription's token, the switch that hides the token from the chat's tools, a tag
-  for cost per subscription, and (since 1.12.1) `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, so Claude Code doesn't stop a
-  chat you moved to another subscription to ask whether to continue. If you set that variable yourself, yours is kept.
+  each chat it starts it sets the subscription's token, a tag for cost per subscription, and (since 1.12.1)
+  `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, so Claude Code doesn't stop a chat you moved to another subscription to ask
+  whether to continue. If you set that variable yourself, yours is kept. Claude Code itself keeps the token from the
+  chat's commands, hooks and MCP servers. (Up to 1.13.2 Monet also set `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`, which made
+  every chat start in Manual.)
 - Each subscription's token is a login-Keychain item that trusts Monet and macOS's `security` tool, so chats start
   without a prompt. Any program running as you can read it the same way.
 - **Shared subscriptions (1.13)** go only to a computer you turned **Share subscriptions** on for, over the paired
