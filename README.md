@@ -36,9 +36,9 @@ To have Monet open when you log in, turn on **Settings › Menu Bar › Open at 
 
 ## Monet for Windows
 
-Monet for Windows (0.10) is the same panel, beside the clock of your PC, with the same alerts as Windows notifications.
-It signs in to your Claude accounts itself, or it shows the accounts of the Monet on your Mac. History, cost and `sub` come
-with 1.0, as an update.
+Monet for Windows (0.11) is the same panel, beside the clock of your PC, with the same alerts as Windows notifications.
+It signs in to your Claude accounts itself, or it shows the accounts of the Monet on your Mac. It also lets Claude Code's
+chats on the PC run on the subscription you choose. History and cost come with 1.0, as an update.
 
 **You need** Windows 11 (22H2 or later). To show a Mac's accounts you also need Monet 1.13.2 or later on that Mac, and
 [Tailscale](https://tailscale.com/download) on both, signed in to the same Tailscale account. That is how the PC
@@ -83,6 +83,32 @@ hide on a card are the PC's own. Accounts you signed in to on the PC itself rest
 Either way your accounts are in the panel: click Monet's icon beside the clock. Windows puts a new icon behind the arrow
 there; to keep it in sight, turn Monet on in Windows' Settings › Personalization › Taskbar › Other system tray icons.
 
+**Use your subscriptions with Claude Code on the PC (0.11)**
+
+If you have more than one Claude subscription, Claude Code's chats can run on whichever one you choose, and change to
+another while they are open.
+
+1. Open **Settings › Accounts › Claude Code**. Monet shows the exact lines it would add: to the settings of VS Code and of
+   each editor built on it that you have, to Claude Code's settings, and to your PATH for terminals. Press **Turn on**. It
+   keeps a copy of each file first, and **Turn off** puts every one back.
+2. Get your subscriptions onto the PC:
+   - **From your Mac,** with no sign-in on the PC: in the Mac's **Settings › Devices**, turn on **Share subscriptions** for
+     the PC. The PC then opens this page by itself and offers them; press **Use them**. One you add, renew or remove on
+     the Mac changes on the PC too.
+   - **On the PC:** press **Add subscription**, choose a name such as "work", and sign in through Claude Code in the
+     terminal window that opens.
+3. Choose what **New chats start on**.
+
+**To move a chat that is open,** click its account in the panel and choose where it goes under **Move to**, or type
+`sub <name>` in the chat. `sub all <name>` moves every chat, and `sub who` shows which chat runs on which subscription. A
+busy chat finishes first. Your next message then carries on the same conversation on the other subscription. A chat in a
+terminal can't change while it runs: it takes the new one when you start it again.
+
+**Switch chats automatically at a limit,** on the same page, does that by itself when an account runs out.
+
+Sessions that Claude Code starts by itself in the background run on your normal login on a PC, because there it starts them
+without Monet.
+
 **Updates.** Monet looks for a new version every hour and downloads it quietly; the panel then reads **Restart to
 update**. It takes only a version signed with Monet's own key. To stop that, turn off **Settings › About › Update
 automatically**.
@@ -98,7 +124,10 @@ sign-in, api.anthropic.com for usage and your plan, and status.claude.com for Cl
 - **A sign-in stays on that PC,** in Windows' Credential Manager. It lets Monet read who the account is and how much it has
   used. It can't run Claude. Monet never reads Claude Code's own sign-in.
 - **What your Mac sends** is what its panel shows: names, plans, usage, reset times and the settings the PC follows. Never a
-  sign-in, a token or an email address. The code it was paired with is in Credential Manager too.
+  sign-in or an email address. The code it was paired with is in Credential Manager too.
+- **A subscription for Claude Code** is a token of its own, kept in Credential Manager. Monet hands it to the chat it starts
+  and to nothing else. Your Mac sends the PC its subscriptions only after you turn on **Share subscriptions** there, sealed
+  for that PC alone, and they leave the PC when you stop using them or stop showing the Mac's accounts.
 - Monet's settings, your accounts' names and emails, and their last numbers are in `%LOCALAPPDATA%\Monet`.
 
 ## Add your accounts
