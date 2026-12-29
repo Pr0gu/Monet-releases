@@ -52,11 +52,11 @@ Tailscale account. That is how they reach each other; Monet opens nothing to the
    - **`Pr0gu.Monet-win-arm64-Setup.exe`** for a PC with an ARM processor. Windows says which yours is in Settings ›
      System › About, at **System type**.
 2. Run it. It installs for you alone and doesn't ask for an administrator.
-   - The installer isn't signed yet, so Windows doesn't know the publisher. If it says **Windows protected your PC**,
+   - The installer isn't signed, so Windows doesn't know the publisher. If it says **Windows protected your PC**,
      choose **More info**, then **Run anyway**. If your browser holds the file back, choose to keep it.
    - If it says that **Smart App Control** blocked it, there is no such button: while that is on, Windows runs no
-     unsigned app at all. You can wait for a signed Monet, or turn Smart App Control off in Windows Security › App &
-     browser control.
+     unsigned app at all and makes no exception for one. Monet runs there only once it is off, in Windows Security › App &
+     browser control. It protects the whole PC, so weigh that first. An up-to-date Windows 11 lets you turn it on again.
 
 **Sign in on the PC**
 
@@ -169,7 +169,7 @@ connect it to Draumo. Nothing else, and no analytics.
 
 ### Not on Windows
 
-- **Widgets.** Windows 11 takes a widget only from a signed app, and Monet for Windows isn't signed yet.
+- **Widgets.** Windows 11 takes a widget only from a signed app, and Monet for Windows isn't signed.
 - **Text beside the icon:** names, bars, or a percentage beside the sun. Windows gives a tray icon no room for text. Rest the
   pointer on the icon, and its tooltip says it in words.
 - **Shortcuts and iCloud,** which are Apple's. `monet` gives your scripts the same answers, and a PC that shows another
