@@ -36,13 +36,13 @@ To have Monet open when you log in, turn on **Settings › Menu Bar › Open at 
 
 ## Monet for Windows
 
-Monet for Windows (0.11) is the same panel, beside the clock of your PC, with the same alerts as Windows notifications.
-It signs in to your Claude accounts itself, or it shows the accounts of the Monet on your Mac. It also lets Claude Code's
-chats on the PC run on the subscription you choose. History and cost come with 1.0, as an update.
+Monet for Windows is the same panel, beside the clock of your PC, with the same alerts as Windows notifications. Since 1.0
+it does what Monet does on a Mac, apart from [a few things Windows has no place for](#not-on-windows). It signs in to your
+Claude accounts itself, or it shows the accounts of the Monet on your Mac or on another PC.
 
-**You need** Windows 11 (22H2 or later). To show a Mac's accounts you also need Monet 1.13.2 or later on that Mac, and
-[Tailscale](https://tailscale.com/download) on both, signed in to the same Tailscale account. That is how the PC
-reaches your Mac; Monet opens nothing to the internet.
+**You need** Windows 11 (22H2 or later). To show another computer's accounts you also need Monet on that computer (1.13.2
+or later on a Mac, 1.0 or later on a PC), and [Tailscale](https://tailscale.com/download) on both, signed in to the same
+Tailscale account. That is how they reach each other; Monet opens nothing to the internet.
 
 **Install it**
 
@@ -83,6 +83,29 @@ hide on a card are the PC's own. Accounts you signed in to on the PC itself rest
 Either way your accounts are in the panel: click Monet's icon beside the clock. Windows puts a new icon behind the arrow
 there; to keep it in sight, turn Monet on in Windows' Settings › Personalization › Taskbar › Other system tray icons.
 
+**Settings › Tray icon** has the rest of the icon's choices: a number in place of the sun, and which account it follows;
+**Show each account separately**, an icon for every account; **Open the panel with**, a shortcut that works in any app; and
+**Keep the panel open** when you click elsewhere.
+
+**See what you used, and what it would have cost (1.0)**
+
+Right-click Monet's icon and choose **Details**.
+
+- **Usage & spend** is what your Claude Code work would have cost at API prices: by day or hour, by account, model and
+  project, beside what your plans cost. Monet counts it from Claude Code's own logs on the PC. The logs don't say which
+  account did the work. For that, press **Set up** at Settings › Data › **Cost tracking**: Monet shows the five lines it
+  would add to Claude Code's settings first, and **Turn off** takes them out again.
+- **Each account** has its 5-hour and weekly use over 24 hours, 7 days or 30 days, its pace, its bill, and a report of every
+  finished week.
+- **Export CSV…** saves the numbers as a file a spreadsheet opens.
+
+**Show the PC's accounts on your other computers and your iPhone (1.0)**
+
+In **Settings › Devices** on the PC, turn on **Share with your devices**, give the other device a name and press **Add
+device**. Type the address and the code it shows into Monet on a Mac or another PC, or scan the picture with the iPhone app.
+They show your accounts and sign in to nothing. A computer can also use the PC's subscriptions, once you turn on **Share
+subscriptions** in its row.
+
 **Use your subscriptions with Claude Code on the PC (0.11)**
 
 If you have more than one Claude subscription, Claude Code's chats can run on whichever one you choose, and change to
@@ -109,17 +132,24 @@ terminal can't change while it runs: it takes the new one when you start it agai
 Sessions that Claude Code starts by itself in the background run on your normal login on a PC, because there it starts them
 without Monet.
 
+**In a terminal (1.0).** Turn on **monet in a terminal** in Settings › Data. A new terminal then knows `monet usage` (each
+account's limits), `monet cost`, `monet guard --min 20` (tells a script whether any account has 20 % left) and `monet
+statusline`, which puts your accounts' room under every Claude Code chat. Settings › Data has the lines for that.
+
+**In Draumo's top bar (1.0).** Settings › Draumo › **Connect to Draumo**, as on a Mac.
+
 **Updates.** Monet looks for a new version every hour and downloads it quietly; the panel then reads **Restart to
 update**. It takes only a version signed with Monet's own key. To stop that, turn off **Settings › About › Update
 automatically**.
 
 **To remove it:** Windows' Settings › Apps › Installed apps › Monet › **Uninstall**. That takes its settings, its
-sign-ins and the code of your Mac with it. If it showed a Mac's accounts, remove the PC there too, in **Settings ›
-Devices**.
+sign-ins, its history and the code of your Mac with it, puts Claude Code's settings and your PATH back, and takes its card out of
+Draumo. If it showed another computer's accounts, remove the PC there too, in **Settings › Devices**.
 
 **Privacy on the PC.** For accounts you signed in to on the PC, Monet contacts Anthropic: platform.claude.com for the
 sign-in, api.anthropic.com for usage and your plan, and status.claude.com for Claude's status. It contacts github.com
-(this repository) for updates, and your Mac, over Tailscale, if it shows its accounts. Nothing else, and no analytics.
+(this repository) for updates; the computer whose accounts it shows, over Tailscale; and api.draumo.com, only once you
+connect it to Draumo. Nothing else, and no analytics.
 
 - **A sign-in stays on that PC,** in Windows' Credential Manager. It lets Monet read who the account is and how much it has
   used. It can't run Claude. Monet never reads Claude Code's own sign-in.
@@ -128,7 +158,23 @@ sign-in, api.anthropic.com for usage and your plan, and status.claude.com for Cl
 - **A subscription for Claude Code** is a token of its own, kept in Credential Manager. Monet hands it to the chat it starts
   and to nothing else. Your Mac sends the PC its subscriptions only after you turn on **Share subscriptions** there, sealed
   for that PC alone, and they leave the PC when you stop using them or stop showing the Mac's accounts.
-- Monet's settings, your accounts' names and emails, and their last numbers are in `%LOCALAPPDATA%\Monet`.
+- **What it reads for the cost:** from Claude Code's own logs on the PC only the models, the token counts, the times and the
+  project folders' names. What you and Claude wrote is never read into Monet. A PC that shows another computer's accounts sends
+  that computer these totals.
+- **What Draumo gets** is what the panel shows: each account's name, its use and its reset times. Never an email Monet keeps, a
+  plan, a cost or a token.
+- **What a paired device gets** is encrypted for it alone: names, colours, plans, usage and renewals. Never a sign-in or an
+  email.
+- Monet's settings, your accounts' names and emails, their numbers and their history are in `%LOCALAPPDATA%\Monet`.
+
+### Not on Windows
+
+- **Widgets.** Windows 11 takes a widget only from a signed app, and Monet for Windows isn't signed yet.
+- **Text beside the icon:** names, bars, or a percentage beside the sun. Windows gives a tray icon no room for text. Rest the
+  pointer on the icon, and its tooltip says it in words.
+- **Shortcuts and iCloud,** which are Apple's. `monet` gives your scripts the same answers, and a PC that shows another
+  computer's accounts takes their names, colours and alert levels from there.
+- **Moving over from `~/.claude/sub`,** a tool that only exists on a Mac.
 
 ## Add your accounts
 
@@ -226,8 +272,8 @@ share them with a Mac you paired in Settings › Devices.
 To stop: **Stop Using Shared Subscriptions** on the other Mac, the switch off on the first, or **Remove Device**.
 Each takes them out of that Mac's Keychain. A subscription you add on the other Mac itself stays that Mac's own.
 
-On a Mac that shows another Mac's accounts, **Switch chats automatically at a limit** goes by that Mac's numbers
-while they are fresh (heard from in the last 15 minutes). When that Mac is asleep, only a chat that stops on its own
+On a Mac that shows another computer's accounts, **Switch chats automatically at a limit** goes by that one's numbers
+while they are fresh (heard from in the last 15 minutes). When it is asleep, only a chat that stops on its own
 limit moves.
 
 **More editors, and fish (1.13).** Turn On covers each editor on the Mac that runs the Claude Code extension (VS
