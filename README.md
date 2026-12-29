@@ -208,6 +208,22 @@ adds nothing.
 **To remove an account:** Settings › Accounts, select it, then **− Remove**. This deletes its sign-in and its
 history on this Mac. Your Claude account itself is not changed.
 
+## Your accounts on another Mac (1.6)
+
+A second Mac can show the first one's accounts and sign in to none of them. Both need Monet, and
+[Tailscale](https://tailscale.com/download) signed in to the same Tailscale account.
+
+1. **On the Mac with your accounts:** in **Settings › Devices**, turn on **Share with your devices**, type a name for the
+   other Mac and press **Add Device**. Monet shows an address and a code, once.
+2. **On the other Mac:** in **Settings › Devices**, under **Show another computer's accounts**, type both in and press
+   **Show Its Accounts**. Monet starts again and shows them. **Stop Showing Them**, on the same page, ends it.
+
+It asks the first Mac about once a minute while both are awake, and says so when it can't reach it. Accounts, names,
+plans and alert levels are changed on the first Mac.
+
+**The first Mac sends the alerts.** To get them on the other one as well, turn on **Alert on this Mac too** in its
+Settings › Alerts (1.13.8). They go by the first Mac's levels.
+
 ## Use your Claude subscriptions with Claude Code (1.10)
 
 If you have more than one Claude subscription, Claude Code chats can start on whichever one you choose.
@@ -308,7 +324,8 @@ update feed that names Monet itself, so a signed feed made for another build is 
 | platform.claude.com | to finish a sign-in, and to renew an account's access when it expires |
 | api.anthropic.com | to read each account's usage limits, and its name and email when it is added |
 | status.claude.com | Claude's service status, every 5 minutes, to show incidents |
-| github.com (this repository) | the daily update check, and the download when you install an update |
+| github.com (this repository) | the hourly update check, and the download of a new version |
+| the computers and the iPhone you pair, over Tailscale | only once you pair one in Settings › Devices. Sent sealed for that device alone: names, colours, plans, usage, renewals and alert levels, never a sign-in or an email. A Mac that shows another computer's accounts sends that one its Claude Code totals. Your subscriptions go to a computer only after you turn on Share subscriptions for it |
 | iCloud (Apple), through macOS | to keep Monet's settings the same on your Macs signed in to the same iCloud: account names, colours, alert levels and plans. Never a sign-in, a token or usage |
 | app.draumo.com, in your browser | Draumo's page where you allow Monet and choose where its card shows, when you press Connect to Draumo (1.9) |
 | api.draumo.com, only once you connect Monet to Draumo | your card in your own Draumo's top bar. Opt-in, off by default, per Mac. Monet can post and update its own card in your top bar; it can't read anything in Draumo or see anyone else's cards. Sent (since 1.9.1 the card mirrors your desktop): what your menu bar shows, for the chip; and for each account your panel shows, its name as the panel shows it, its 5-hour and week use and reset times. An email inside an account's name is masked while Hide emails is on; hidden accounts aren't sent. Never sent: the email Monet keeps for each account, account ids, org names, plans, bills, tokens, project names, costs. Disconnect ends Monet's access, and Draumo takes the card down. A connection lasts a year: Settings › Draumo says until when, Monet reminds you a week before (Connect Again is one click), and tells you once if Draumo ends it. "Use a key instead" takes an API key with `statusItems:write` only; Test checks it with a dry run that stores nothing. Monet never reads your Draumo cards |
